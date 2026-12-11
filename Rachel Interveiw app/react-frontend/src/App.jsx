@@ -4,9 +4,11 @@ import {onAuthStateChanged,signInWithEmailAndPassword,} from "firebase/auth";
 
 import AnikaLoadingImage from "./assets/Anika_loading.png?inline";
 import KaiLoadingImage from "./assets/Kai_loading.png?inline";
+import wingstop from "./assets/wingstop_gift_card.png?inline";
 
 import "./App.css";
 
+import useImagePopup from "./hooks/useImagePopup.js";
 import { auth } from "./firebase.js";
 
 
@@ -217,7 +219,12 @@ function BoardApp() {
 
   /*Important first interview easter egg logic*/
   const {showFirstInterviewPopup,closeFirstInterviewPopup,} =useFirstInterviewMilestone();
-
+  /*Image easter egg logic*/
+const {
+  showImagePopup,
+  closeImagePopup,
+  markImagePopupShown,
+} = useImagePopup();
   const [
     newTabTitle,
     setNewTabTitle,
@@ -682,6 +689,36 @@ function BoardApp() {
     </div>
   </div>
 )}
+
+{showImagePopup && (
+  <div className="milestone-overlay">
+    <div className="milestone-popup">
+
+      <button
+        className="milestone-close"
+        onClick={closeImagePopup}
+      >
+        ×
+      </button>
+
+      <h2>SURPRISE! Congrats on finishing your interviews for December BIG BRO!! 🎉</h2>
+
+      <img
+        src={wingstop}
+        alt="Surprise"
+        onLoad={markImagePopupShown}
+        style={{
+          width: "100%",
+          maxHeight: "50vh",
+          objectFit: "contain",
+          borderRadius: "10px",
+        }}
+      />
+
+    </div>
+  </div>
+)}
+
       </main>
     </div>
     
